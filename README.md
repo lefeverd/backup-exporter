@@ -228,6 +228,9 @@ Import the dashboards from [the dashboards directory](./dashboards) into Grafana
   (Borg only) and collection health. They cover your whole Prometheus retention instead of only the last `N`
   archives, with gaps wherever the exporter wasn't scraped.
 
+The summary tables show a snapshot at the end of the selected time range. Once Prometheus marks a repository's
+backup metrics as stale, it drops out of the summary. Move the end of the range back to see the earlier snapshot.
+
 Clicking a repository in one of the overview's summary tables opens its history dashboard. Import all three
 dashboards for those links to work, and keep their `uid`s (`be2qvzcxrzh1ca`, `backup-exporter-borg-history` and
 `backup-exporter-restic-history`), since the links use them.
