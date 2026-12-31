@@ -45,54 +45,72 @@
         {
           "refId": "RAW_SIZE",
           "expr": "borg_total_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "ACTUAL_SIZE",
           "expr": "borg_deduplicated_compressed_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_TS",
           "expr": "borg_last_backup_timestamp * 1000",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_RAW_SIZE",
           "expr": "borg_last_backup_original_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_ACTUAL_SIZE",
           "expr": "borg_last_backup_compressed_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_DEDUPLICATED_SIZE",
           "expr": "borg_last_backup_deduplicated_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "FILES",
           "expr": "borg_last_backup_files",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "DURATION",
           "expr": "borg_last_backup_duration_seconds",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "SINCE_LAST_BACKUP",
           "expr": "(time() * 1000) - (borg_last_backup_timestamp * 1000)",
+          "instant": true,
+          "range": false,
           "format": "table"
         }
       ],
@@ -132,22 +150,8 @@
           }
         },
         {
-          "id": "calculateField",
-          "options": {
-            "mode": "binary",
-            "binary": {
-              "left": "Value #NOW",
-              "operator": "-",
-              "right": "Value #LAST_BACKUP_TS (max)"
-            },
-            "alias": "Since Last Backup",
-            "replaceFields": false
-          }
-        },
-        {
           "id": "organize",
           "options": {
-            "excludeByName": { "Value #NOW": true },
             "indexByName": {
               "repository": 0,
               "Value #RAW_SIZE (lastNotNull)": 1,
@@ -271,36 +275,48 @@
         {
           "refId": "LAST_BACKUP_TS",
           "expr": "restic_last_backup_timestamp * 1000",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_ORIGINAL_SIZE",
           "expr": "restic_last_backup_original_size_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "LAST_BACKUP_DATA_ADDED",
           "expr": "restic_last_backup_data_added_bytes",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "FILES",
           "expr": "restic_last_backup_files",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "DURATION",
           "expr": "restic_last_backup_duration_seconds",
+          "instant": true,
+          "range": false,
           "format": "table",
           "datasource": "${DS_PROMETHEUS}"
         },
         {
           "refId": "SINCE_LAST_BACKUP",
           "expr": "(time() * 1000) - (restic_last_backup_timestamp * 1000)",
+          "instant": true,
+          "range": false,
           "format": "table"
         }
       ],
